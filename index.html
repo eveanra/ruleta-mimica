@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruleta Mímica</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+button {
+  padding: 20px 40px;
+  font-size: 24px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.big {
+  font-size: 70px;
+  font-weight: bold;
+}
+
+.movie {
+  font-size: 28px;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <button onclick="startGame()">GIRAR</button>
+</div>
+
+<script>
+const movies = [
+"EL REY LEÓN","TITANIC","HARRY POTTER","JURASSIC PARK","STAR WARS",
+"AVENGERS: ENDGAME","SPIDERMAN","FROZEN","TRANSFORMERS",
+"KUNG FU PANDA","AVATAR","BUSCANDO A NEMO","MEGAMENTE",
+"TOY STORY","ALADDIN","RÁPIDOS Y FURIOSOS",
+"LOS JUEGOS DEL HAMBRE","CREPÚSCULO","EL CONJURO",
+"¿QUÉ PASÓ AYER?","BATMAN","BARBIE","SHREK",
+"FORREST GUMP","WICKED","FIVE NIGHTS AT FREDDY’S",
+"VOLVER AL FUTURO","MATRIX","MISIÓN IMPOSIBLE",
+"EL GRAN SHOWMAN","DEADPOOL","INTERESTELAR",
+"OPPENHEIMER","LOS ILUSIONISTAS","PIRATAS DEL CARIBE"
+];
+
+let countdown = 3;
+let timer = 20;
+
+function startGame() {
+  const randomMovie = movies[Math.floor(Math.random() * movies.length)];
+  document.getElementById("app").innerHTML =
+    `<div class="movie">${randomMovie}</div>`;
+
+  setTimeout(() => startCountdown(), 3000);
+}
+
+function startCountdown() {
+  countdown = 3;
+  document.getElementById("app").innerHTML =
+    `<div class="big">${countdown}</div>`;
+
+  const countInterval = setInterval(() => {
+    countdown--;
+    if (countdown > 0) {
+      document.getElementById("app").innerHTML =
+        `<div class="big">${countdown}</div>`;
+    } else {
+      clearInterval(countInterval);
+      startTimer();
+    }
+  }, 1000);
+}
+
+function startTimer() {
+  timer = 20;
+  document.getElementById("app").innerHTML =
+    `<div class="big">${timer}</div>`;
+
+  const timerInterval = setInterval(() => {
+    timer--;
+    if (timer > 0) {
+      document.getElementById("app").innerHTML =
+        `<div class="big">${timer}</div>`;
+    } else {
+      clearInterval(timerInterval);
+      document.getElementById("app").innerHTML =
+        `<button onclick="startGame()">GIRAR</button>`;
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
